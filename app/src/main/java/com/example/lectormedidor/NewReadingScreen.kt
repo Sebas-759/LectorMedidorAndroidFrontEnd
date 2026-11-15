@@ -31,7 +31,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 @Composable
-fun NewReadingScreen() {
+fun NewReadingScreen(onSaveReading: (ReadingRecord) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -66,6 +66,9 @@ fun NewReadingScreen() {
     var readingResult by remember {
         mutableStateOf<String?>(null)
     }
+
+    // Evita registrar dos veces el mismo par de reconocimientos.
+    var pairSaved by remember { mutableStateOf(false) }
 
     var recognitionError by remember {
         mutableStateOf<String?>(null)
@@ -110,6 +113,7 @@ fun NewReadingScreen() {
             readingResult = null
         }
 
+        pairSaved = false
         recognitionError = null
     }
 
@@ -138,18 +142,35 @@ fun NewReadingScreen() {
                     )
                 }
 
-                if (tabToProcess == 0) {
-                    barcodeResult = if (result.optBoolean("encontrado")) {
+                // Solo guardamos valores realmente reconocidos, nunca textos de error.
+                val recognized = if (result.optBoolean("encontrado")) {
+                    val value = if (tabToProcess == 0) {
                         result.optString("codigo")
                     } else {
-                        "No se encontró ningún código."
-                    }
-                } else {
-                    readingResult = if (result.optBoolean("encontrado")) {
                         result.optString("lectura")
-                    } else {
-                        "No se pudo reconocer la lectura."
                     }
+                    value.trim().takeIf { it.isNotEmpty() }
+                } else {
+                    null
+                }
+
+                if (tabToProcess == 0) {
+                    barcodeResult = recognized ?: "No se encontró ningún código."
+                } else {
+                    readingResult = recognized ?: "No se pudo reconocer la lectura."
+                }
+
+                val validCode = if (tabToProcess == 0) recognized else barcodeResult
+                val validReading = if (tabToProcess == 1) recognized else readingResult
+
+                // Al reconocer correctamente ambos campos, se guarda un único registro.
+                if (!pairSaved && !validCode.isNullOrBlank() &&
+                    !validReading.isNullOrBlank() &&
+                    validCode != "No se encontró ningún código." &&
+                    validReading != "No se pudo reconocer la lectura."
+                ) {
+                    onSaveReading(ReadingRecord(validCode, validReading))
+                    pairSaved = true
                 }
 
             } catch (e: Exception) {
@@ -488,6 +509,14 @@ fun NewReadingScreen() {
                     )
                 }
             }
+        }
+
+        if (pairSaved) {
+            Text(
+                text = "✓ Código y lectura guardados en el historial temporal.",
+                color = Color(0xFF4ADE80),
+                fontSize = 13.sp
+            )
         }
 
         // ERRORES

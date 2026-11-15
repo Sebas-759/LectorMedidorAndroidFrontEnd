@@ -27,6 +27,8 @@ class MainActivity : ComponentActivity() {
 fun MedidorApp() {
     var selectedTab by remember { mutableIntStateOf(0) }
     var showHistory by remember { mutableStateOf(false) }
+    // Lista en RAM compartida entre pantallas mientras la actividad siga viva.
+    val readings = remember { mutableStateListOf<ReadingRecord>() }
 
     BackHandler(enabled = showHistory) {
         showHistory = false
@@ -89,14 +91,19 @@ fun MedidorApp() {
                     .padding(padding)
             ) {
                 when {
-                    showHistory -> HistoryScreen()
+                    showHistory -> HistoryScreen(
+                        readings = readings,
+                        onClearHistory = { readings.clear() }
+                    )
 
                     selectedTab == 0 -> HomeScreen(
                         onNewReading = { selectedTab = 1 },
                         onHistory = { showHistory = true }
                     )
 
-                    selectedTab == 1 -> NewReadingScreen()
+                    selectedTab == 1 -> NewReadingScreen(
+                        onSaveReading = { record -> readings.add(0, record) }
+                    )
 
                     selectedTab == 2 -> SettingsScreen()
                 }
