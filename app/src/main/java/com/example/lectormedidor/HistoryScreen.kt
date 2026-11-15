@@ -2,24 +2,24 @@ package com.example.lectormedidor
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.*
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.lectormedidor.ui.theme.Background
-import com.example.lectormedidor.ui.theme.Blue
-import com.example.lectormedidor.ui.theme.CardColor
-import com.example.lectormedidor.ui.theme.Muted
-import com.example.lectormedidor.ui.theme.White
+import androidx.compose.ui.unit.*
+import com.example.lectormedidor.ui.theme.*
 import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import java.util.*
+
+
+data class ReadingRecord(
+    val codigo: String,
+    val lectura: String,
+    val timestamp: Long = System.currentTimeMillis()
+)
+
 
 @Composable
 fun HistoryScreen(
