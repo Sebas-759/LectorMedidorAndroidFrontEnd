@@ -12,6 +12,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.lectormedidor.ui.theme.Background
+import com.example.lectormedidor.ui.theme.Blue
+import com.example.lectormedidor.ui.theme.CardColor
+import com.example.lectormedidor.ui.theme.Muted
+import com.example.lectormedidor.ui.theme.White
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

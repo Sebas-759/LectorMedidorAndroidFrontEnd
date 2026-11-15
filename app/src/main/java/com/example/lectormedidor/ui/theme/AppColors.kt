@@ -1,4 +1,4 @@
-package com.example.lectormedidor
+package com.example.lectormedidor.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

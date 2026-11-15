@@ -1,6 +1,5 @@
 package com.example.lectormedidor
 
-import android.net.Uri
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -17,6 +16,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.lectormedidor.ui.theme.Background
+import com.example.lectormedidor.ui.theme.Blue
+import com.example.lectormedidor.ui.theme.CardColor
+import com.example.lectormedidor.ui.theme.Muted
+import com.example.lectormedidor.ui.theme.White
 
 @Composable
 fun SettingsScreen() {

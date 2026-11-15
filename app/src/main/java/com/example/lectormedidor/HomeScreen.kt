@@ -16,6 +16,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.lectormedidor.ui.theme.Background
+import com.example.lectormedidor.ui.theme.Blue
+import com.example.lectormedidor.ui.theme.CardColor
+import com.example.lectormedidor.ui.theme.Muted
+import com.example.lectormedidor.ui.theme.White
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
