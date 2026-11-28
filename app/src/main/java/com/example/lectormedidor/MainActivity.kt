@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.sp
 import com.example.lectormedidor.ui.theme.*
+import androidx.compose.foundation.background
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -88,6 +89,7 @@ fun MedidorApp() {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(padding)
+                    .background(Background)
             ) {
                 when {
                     showHistory -> HistoryScreen(
