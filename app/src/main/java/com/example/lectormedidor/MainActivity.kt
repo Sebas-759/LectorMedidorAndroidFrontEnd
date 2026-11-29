@@ -22,7 +22,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-
 @Composable
 fun MedidorApp() {
     var selectedTab by remember { mutableIntStateOf(0) }
