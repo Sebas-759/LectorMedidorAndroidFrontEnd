@@ -79,6 +79,7 @@ fun HomeScreen(
         }
     }
 
+    // Funcion salud
     val statusColor = when (serverStatus) {
         "ONLINE" -> Color(0xFF00FFC8)
         "OFFLINE" -> Color(0xFFFF2D5E)

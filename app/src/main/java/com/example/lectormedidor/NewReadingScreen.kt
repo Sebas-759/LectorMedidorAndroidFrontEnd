@@ -59,7 +59,6 @@ fun NewReadingScreen(onSaveReading: (ReadingRecord) -> Unit) {
         mutableStateOf<String?>(null)
     }
 
-    // Evita registrar dos veces el mismo par de reconocimientos.
     var pairSaved by remember { mutableStateOf(false) }
 
     var recognitionError by remember {
@@ -134,7 +133,6 @@ fun NewReadingScreen(onSaveReading: (ReadingRecord) -> Unit) {
                     )
                 }
 
-                // Solo guardamos valores realmente reconocidos, nunca textos de error.
                 val recognized = if (result.optBoolean("encontrado")) {
                     val value = if (tabToProcess == 0) {
                         result.optString("codigo")
@@ -155,7 +153,6 @@ fun NewReadingScreen(onSaveReading: (ReadingRecord) -> Unit) {
                 val validCode = if (tabToProcess == 0) recognized else barcodeResult
                 val validReading = if (tabToProcess == 1) recognized else readingResult
 
-                // Al reconocer correctamente ambos campos, se guarda un único registro.
                 if (!pairSaved && !validCode.isNullOrBlank() &&
                     !validReading.isNullOrBlank() &&
                     validCode != "No se encontró ningún código." &&
@@ -511,7 +508,6 @@ fun NewReadingScreen(onSaveReading: (ReadingRecord) -> Unit) {
             )
         }
 
-        // ERRORES
         if (recognitionError != null) {
             Text(
                 text = recognitionError!!,
